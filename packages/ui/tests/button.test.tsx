@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 
-import { Button } from "../src/index.js";
+import { Button, buttonVariants } from "../src/index.js";
 
 describe("Button component", () => {
   it("renders with default props and text content", () => {
@@ -43,6 +43,38 @@ describe("Button component", () => {
 
     rerender(<Button variant="ghost">Ghost</Button>);
     expect(screen.getByRole("button")).toHaveClass("hover:surface-tint");
+  });
+
+  it("adds xl, tint, and inverse without changing the existing variants", () => {
+    expect(buttonVariants({ size: "xl" })).toContain("h-12 px-6 has-[>svg]:px-4");
+    expect(buttonVariants({ size: "lg" })).toContain("h-10 px-6 has-[>svg]:px-4");
+    expect(buttonVariants({ size: "lg" })).not.toContain("h-12");
+
+    const tint = buttonVariants({ variant: "tint" });
+    expect(tint).toContain("bg-card");
+    expect(tint).toContain("text-card-foreground");
+    expect(tint).toContain("hover:surface-tint");
+    expect(tint).toContain("hover:text-hover-text");
+    expect(tint).toContain("btn-shimmer");
+    expect(tint).toContain("[--button-shimmer-highlight:color-mix(in_srgb,currentColor_24%,transparent)]");
+    expect(tint).not.toContain("shadow-md");
+
+    const inverse = buttonVariants({ variant: "inverse" });
+    expect(inverse).toContain("bg-foreground");
+    expect(inverse).toContain("text-background");
+    expect(inverse).toContain("shadow-md");
+    expect(inverse).toContain("shadow-primary-glow/20");
+    expect(inverse).toContain("hover:surface-tint");
+    expect(inverse).toContain("hover:shadow-lg");
+    expect(inverse).toContain("hover:shadow-primary-glow/40");
+    expect(inverse).toContain("btn-shimmer");
+    expect(inverse).toContain("[--button-shimmer-highlight:color-mix(in_srgb,currentColor_24%,transparent)]");
+    expect(inverse).not.toContain("text-hover-text");
+
+    expect(buttonVariants({ variant: "outline" })).not.toContain("btn-shimmer");
+    expect(buttonVariants({ variant: "header" })).toContain("btn-shimmer");
+    expect(buttonVariants({ variant: "default", noShimmer: true })).not.toContain("btn-shimmer");
+    expect(buttonVariants({ variant: "tint", noShimmer: true })).toContain("btn-shimmer");
   });
 
   it("supports polymorphic rendering via asChild", () => {

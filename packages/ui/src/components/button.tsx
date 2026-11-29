@@ -16,6 +16,8 @@ const buttonStyles = cva(
         toolbar: `${controlSurfaceClassName} text-foreground shadow-sm transition-colors hover:bg-muted`,
         destructive: "bg-destructive text-white hover:bg-destructive-hover",
         outline: "bg-card text-card-foreground hover:surface-tint hover:text-hover-text",
+        tint: "bg-card text-card-foreground hover:surface-tint hover:text-hover-text btn-shimmer [--button-shimmer-highlight:color-mix(in_srgb,currentColor_24%,transparent)]",
+        inverse: "bg-foreground text-background shadow-md shadow-primary-glow/20 hover:surface-tint hover:shadow-lg hover:shadow-primary-glow/40 btn-shimmer [--button-shimmer-highlight:color-mix(in_srgb,currentColor_24%,transparent)]",
         // The soft outline follows the action text color through currentColor.
         bordered: "rounded-lg bg-background shadow-[0px_0px_2px_0.05px] duration-300 enabled:hover:bg-hover-bg enabled:hover:border-hover-border focus-visible:border-ring",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary-hover",
@@ -27,6 +29,7 @@ const buttonStyles = cva(
         xs: "h-7 px-2 has-[>svg]:px-1.5",
         sm: "h-8 gap-1.5 px-3 has-[>svg]:px-2.5",
         lg: "h-10 px-6 has-[>svg]:px-4",
+        xl: "h-12 px-6 has-[>svg]:px-4",
         icon: "size-9",
         "icon-sm": "size-8",
         "icon-lg": "size-10",
@@ -185,7 +188,7 @@ const buttonVariants = (props?: Parameters<typeof buttonStyles>[0]) =>
  * @param props - The properties for the Button component.
  * @param props.className - Additional CSS classes to merge.
  * @param props.variant - The visual variant style of the button (default, destructive, outline, etc.).
- * @param props.size - The size of the button (default, xs, sm, lg, icon, icon-sm, icon-lg).
+ * @param props.size - The size of the button (default, xs, sm, lg, xl, icon, icon-sm, icon-lg).
  * @param props.fullWidth - Whether the button fills its container.
  * @param props.type - The functional/semantic type of the button (success, warning, submit, reset, button).
  * @param props.asChild - If true, renders the child component directly instead of a button element.

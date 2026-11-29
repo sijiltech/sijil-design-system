@@ -35,6 +35,8 @@ export const TextInput: Story = {
     <div className="grid max-w-sm gap-2">
       <Label htmlFor="employee-name">Employee name</Label>
       <Input id="employee-name" placeholder="e.g. Maya Ali" autoComplete="name" />
+      <Label htmlFor="employee-name-xl">Employee name, extra large</Label>
+      <Input id="employee-name-xl" size="xl" placeholder="e.g. Maya Ali" autoComplete="name" />
     </div>
   ),
 };

@@ -14,11 +14,11 @@ const meta: Meta<typeof Button> = {
   argTypes: {
     variant: {
       control: "select",
-      options: ["default", "toolbar", "destructive", "outline", "bordered", "secondary", "ghost", "link"],
+      options: ["default", "toolbar", "destructive", "outline", "tint", "inverse", "bordered", "secondary", "ghost", "link"],
     },
     size: {
       control: "select",
-      options: ["default", "xs", "sm", "lg", "icon", "icon-sm", "icon-lg"],
+      options: ["default", "xs", "sm", "lg", "xl", "icon", "icon-sm", "icon-lg"],
     },
     type: {
       control: "select",
@@ -45,6 +45,8 @@ export const Variants: Story = {
       <Button {...args} variant="default">Default</Button>
       <Button {...args} variant="secondary">Secondary</Button>
       <Button {...args} variant="outline">Outline</Button>
+      <Button {...args} variant="tint">Tint</Button>
+      <Button {...args} variant="inverse">Inverse</Button>
       <Button {...args} variant="destructive">Destructive</Button>
       <Button {...args} variant="ghost">Ghost</Button>
       <Button {...args} variant="link">Link</Button>
@@ -80,6 +82,7 @@ export const Sizes: Story = {
       <Button {...args} size="sm">Small</Button>
       <Button {...args} size="default">Default</Button>
       <Button {...args} size="lg">Large</Button>
+      <Button {...args} size="xl">Extra Large</Button>
     </div>
   ),
 };

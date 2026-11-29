@@ -2,6 +2,7 @@ import * as React from "react";
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import {
+  Input,
   Textarea,
   Progress,
   Spinner,
@@ -26,6 +27,19 @@ import {
 } from "../src/index.js";
 
 describe("Style Library Primitives Suite", () => {
+  describe("Input", () => {
+    it("keeps the current field classes and only raises xl to h-12", () => {
+      const { rerender } = render(<Input aria-label="Employee name" />);
+      const field = screen.getByRole("textbox", { name: "Employee name" });
+      expect(field).toHaveClass("h-9", "rounded-xl", "bg-input", "hover:surface-tint");
+      expect(field).not.toHaveClass("h-12");
+
+      rerender(<Input aria-label="Employee name" size="xl" />);
+      expect(field).toHaveClass("h-12", "rounded-xl", "bg-input", "hover:surface-tint");
+      expect(field).not.toHaveClass("h-9");
+    });
+  });
+
   describe("Textarea", () => {
     it("renders textarea with placeholder and accepts input", () => {
       const handleChange = vi.fn();

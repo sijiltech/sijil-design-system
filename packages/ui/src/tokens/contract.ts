@@ -82,6 +82,7 @@ export const STRUCTURAL_TOKENS = [
   "control-h-sm",
   "control-h-md",
   "control-h-lg",
+  "control-h-xl",
   "ds-font-sans",
   "ds-font-size",
 ] as const;

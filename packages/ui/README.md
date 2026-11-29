@@ -182,7 +182,7 @@ All components bind strictly to CSS custom properties defined in the semantic co
 | **Feedback** | `--color-success`, `--color-danger`, `--color-warning`, `--color-info` (+ `*-light`, `*-border`, `*-text`) | Semantic status highlights for forms, badges, and alerts |
 | **Interaction** | `--hover-bg`, `--hover-border`, `--hover-text` | Subtle neutral hover treatments across buttons, tabs, and menus |
 | **Form Controls** | `--border`, `--input`, `--ring` | Inputs, checkboxes, selects, and focus rings |
-| **Structure** | `--radius`, `--sidebar-width`, `--control-h-xs`, `--control-h-sm`, `--control-h-md`, `--control-h-lg` | Structural scale independent of color theme |
+| **Structure** | `--radius`, `--sidebar-width`, `--control-h-xs`, `--control-h-sm`, `--control-h-md`, `--control-h-lg`, `--control-h-xl` | Structural scale independent of color theme |
 | **Elevation** | `--shadow-sm`, `--shadow-md`, `--shadow-lg`, `--shadow-xl` | Elevation shadows adapting automatically between light and dark modes |
 
 ---

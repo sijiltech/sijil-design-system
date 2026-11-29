@@ -1,5 +1,11 @@
 # @sijil/ui
 
+## 0.2.4
+
+### Patch Changes
+
+- Add an xl control size and tint and inverse button variants. The xl size is 3rem, and the new buttons use the language-button hover and shimmer.
+
 ## 0.2.3
 
 ### Patch Changes
