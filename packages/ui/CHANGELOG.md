@@ -1,5 +1,11 @@
 # @sijil/ui
 
+## 0.2.5
+
+### Patch Changes
+
+- Give tint and inverse buttons their own hover colors in light, dark, and colored themes, and keep the label color steady.
+
 ## 0.2.4
 
 ### Patch Changes

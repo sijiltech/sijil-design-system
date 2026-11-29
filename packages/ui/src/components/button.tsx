@@ -16,8 +16,8 @@ const buttonStyles = cva(
         toolbar: `${controlSurfaceClassName} text-foreground shadow-sm transition-colors hover:bg-muted`,
         destructive: "bg-destructive text-white hover:bg-destructive-hover",
         outline: "bg-card text-card-foreground hover:surface-tint hover:text-hover-text",
-        tint: "bg-card text-card-foreground hover:surface-tint hover:text-hover-text btn-shimmer [--button-shimmer-highlight:color-mix(in_srgb,currentColor_24%,transparent)]",
-        inverse: "bg-foreground text-background shadow-md shadow-primary-glow/20 hover:surface-tint hover:shadow-lg hover:shadow-primary-glow/40 btn-shimmer [--button-shimmer-highlight:color-mix(in_srgb,currentColor_24%,transparent)]",
+        tint: "bg-card text-foreground hover:bg-muted btn-shimmer [--button-shimmer-highlight:color-mix(in_srgb,currentColor_24%,transparent)]",
+        inverse: "bg-foreground text-background shadow-md shadow-primary-glow/20 hover:bg-foreground/90 hover:shadow-lg hover:shadow-primary-glow/40 btn-shimmer [--button-shimmer-highlight:color-mix(in_srgb,currentColor_24%,transparent)]",
         // The soft outline follows the action text color through currentColor.
         bordered: "rounded-lg bg-background shadow-[0px_0px_2px_0.05px] duration-300 enabled:hover:bg-hover-bg enabled:hover:border-hover-border focus-visible:border-ring",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary-hover",

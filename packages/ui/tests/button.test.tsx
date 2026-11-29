@@ -52,9 +52,11 @@ describe("Button component", () => {
 
     const tint = buttonVariants({ variant: "tint" });
     expect(tint).toContain("bg-card");
-    expect(tint).toContain("text-card-foreground");
-    expect(tint).toContain("hover:surface-tint");
-    expect(tint).toContain("hover:text-hover-text");
+    expect(tint).toMatch(/(?:^|\s)text-foreground(?:\s|$)/);
+    expect(tint).not.toContain("text-card-foreground");
+    expect(tint).toContain("hover:bg-muted");
+    expect(tint).not.toContain("hover:surface-tint");
+    expect(tint).not.toContain("hover:text-");
     expect(tint).toContain("btn-shimmer");
     expect(tint).toContain("[--button-shimmer-highlight:color-mix(in_srgb,currentColor_24%,transparent)]");
     expect(tint).not.toContain("shadow-md");
@@ -64,7 +66,9 @@ describe("Button component", () => {
     expect(inverse).toContain("text-background");
     expect(inverse).toContain("shadow-md");
     expect(inverse).toContain("shadow-primary-glow/20");
-    expect(inverse).toContain("hover:surface-tint");
+    expect(inverse).toContain("hover:bg-foreground/90");
+    expect(inverse).not.toContain("hover:surface-tint");
+    expect(inverse).not.toContain("hover:text-");
     expect(inverse).toContain("hover:shadow-lg");
     expect(inverse).toContain("hover:shadow-primary-glow/40");
     expect(inverse).toContain("btn-shimmer");
