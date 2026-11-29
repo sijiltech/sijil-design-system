@@ -37,6 +37,7 @@ export { LanguageSwitcher, LanguageToggle, type LanguageSwitcherProps, type AppL
 // Primitives & form controls
 export { Button, buttonVariants, type ButtonProps } from "./components/button.js";
 export { Input, type InputProps } from "./components/input.js";
+export { TextField, type TextFieldProps } from "./components/text-field.js";
 export { Textarea, type TextareaProps } from "./components/textarea.js";
 export { Label } from "./components/label.js";
 export { Checkbox } from "./components/checkbox.js";

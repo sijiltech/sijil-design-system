@@ -15,6 +15,7 @@ import {
   FieldTitle,
   Input,
   Label,
+  TextField,
   Select,
   SelectContent,
   SelectGroup,
@@ -39,6 +40,42 @@ export const TextInput: Story = {
       <Input id="employee-name-xl" size="xl" placeholder="e.g. Maya Ali" autoComplete="name" />
     </div>
   ),
+};
+
+export const TextFieldStates: Story = {
+  render: function TextFieldStates() {
+    const [email, setEmail] = React.useState("");
+    const [submitted, setSubmitted] = React.useState(false);
+    const error = submitted && email.trim() === "" ? "Please specify this field." : undefined;
+
+    return (
+      <form
+        className="grid max-w-sm gap-6"
+        noValidate
+        onSubmit={(event) => {
+          event.preventDefault();
+          setSubmitted(true);
+        }}
+      >
+        <TextField
+          label="Email"
+          type="email"
+          required
+          value={email}
+          placeholder="name@company.com"
+          autoComplete="email"
+          error={error}
+          onChange={(event) => setEmail(event.target.value)}
+        />
+        <TextField label="Employee name" placeholder="e.g. Maya Ali" autoComplete="name" />
+        <TextField label="Employee name" size="xl" placeholder="e.g. Maya Ali" autoComplete="name" />
+        <TextField label="Work email" required error="Please specify this field." placeholder="name@company.com" />
+        <Button asChild className="w-fit">
+          <button type="submit">Check email</button>
+        </Button>
+      </form>
+    );
+  },
 };
 
 export const CheckboxAndSwitch: Story = {

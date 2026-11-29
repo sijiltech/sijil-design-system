@@ -1,5 +1,11 @@
 # @sijil/ui
 
+## 0.2.6
+
+### Patch Changes
+
+- Add a TextField whose label sits on the top edge, with an optional required mark and an error tight under the field.
+
 ## 0.2.5
 
 ### Patch Changes
