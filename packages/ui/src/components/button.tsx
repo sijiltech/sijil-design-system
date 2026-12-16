@@ -23,6 +23,8 @@ const buttonStyles = cva(
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary-hover",
         ghost: "hover:surface-tint hover:text-hover-text",
         link: "text-primary underline-offset-4 hover:underline",
+        // Styled by `.att-action` in styles/families/sijil/attendance-table.css.
+        "attendance-action": "att-action",
       },
       size: {
         default: "h-9 px-4 py-2 has-[>svg]:px-3",
@@ -59,6 +61,8 @@ const buttonStyles = cva(
       { variant: "bordered", btnType: "success", class: "border-success text-success" },
       { variant: "bordered", btnType: "warning", class: "border-warning text-warning" },
       { variant: "bordered", btnType: "destructive", class: "border-danger-border text-destructive" },
+      { variant: "attendance-action", btnType: "success", class: "att-action-success" },
+      { variant: "attendance-action", btnType: "warning", class: "att-action-warning" },
       {
         variant: ["default", "destructive", "header"],
         noShimmer: false,

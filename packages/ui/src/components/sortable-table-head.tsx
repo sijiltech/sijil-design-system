@@ -151,8 +151,17 @@ export function SortableFlexTableHead({
     }
   };
 
-  // FlexTable renders the sort button and arrows itself; only the label is needed.
-  if (insideFlexTable) return <>{children}</>;
+  // FlexTable renders the sort button; here only the label and the state arrow are needed.
+  if (insideFlexTable) {
+    return (
+      <>
+        {children}
+        {isSorted === "asc" && <ArrowUp aria-hidden="true" className={cn(iconClassName, "text-foreground")} />}
+        {isSorted === "desc" && <ArrowDown aria-hidden="true" className={cn(iconClassName, "text-foreground")} />}
+        {showUnsortedIndicator && !isSorted && <ArrowUpDown aria-hidden="true" className="size-3 ms-1 opacity-30" />}
+      </>
+    );
+  }
 
   return (
     <div

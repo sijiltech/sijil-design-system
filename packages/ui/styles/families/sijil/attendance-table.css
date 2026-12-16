@@ -15,8 +15,8 @@
 /* ---------- Base, limited to this table ---------- */
 .att{container-type:inline-size;color:var(--att-text);line-height:1.5}
 .att *,.att *::before{box-sizing:border-box}
-.att button{margin:0;font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-.att :focus-visible{outline:2px solid var(--att-focus);outline-offset:2px}
+.att th>button{margin:0;font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.att th>button:focus-visible{outline:2px solid var(--att-focus);outline-offset:2px}
 
 /* ---------- The table ---------- */
 .att-panel{background:var(--att-panel);border:1px solid var(--att-edge);border-radius:18px;box-shadow:var(--att-shadow);padding:0 6px 6px}
@@ -38,13 +38,6 @@
 .att th.num>button{flex-direction:row-reverse}
 .att th:first-child>*,.att td:first-child{padding-inline-start:16px}
 
-/* sort arrows: dim at rest, brighter on hover, one lit when sorted */
-.att .arrows{flex:none;width:9px;height:14px;fill:var(--att-mute);opacity:.5;transition:opacity .15s}
-.att th>button:hover .arrows{opacity:1}
-.att .arrows path{transition:fill .15s,opacity .15s}
-.att th[aria-sort] .arrows{opacity:1}
-.att th[aria-sort=ascending] .up,.att th[aria-sort=descending] .down{fill:var(--att-ink)}
-.att th[aria-sort=ascending] .down,.att th[aria-sort=descending] .up{opacity:.3}
 .att th[aria-sort]>button{background:var(--att-head-hover)}
 
 /* rows */
@@ -54,7 +47,7 @@
 .att td:last-child{width:1%}
 .att tr:is(:hover,:focus-within) td:first-child{border-start-start-radius:12px;border-end-start-radius:12px}
 .att tr:is(:hover,:focus-within) td:last-child{border-start-end-radius:12px;border-end-end-radius:12px}
-.att .num+:not(.num),.att .num+:not(.num)>button{padding-inline-start:18px}
+.att .num+:not(.num),.att th.num+:not(.num)>button{padding-inline-start:18px}
 .att th.num+th:not(.num){padding-inline-start:0}
 .att td.sorted:not(.nil,.late,.ot,.neg,.pos){color:var(--att-ink);font-weight:500}
 .att tr.off td{color:var(--att-mute);font-weight:400}
@@ -72,16 +65,9 @@
 .att .Present{--att-c:var(--att-green)}.att .Absent{--att-c:var(--att-red)}.att .Leave{--att-c:var(--att-amber)}
 .att .Holiday::before{background:none;box-shadow:inset 0 0 0 2px var(--att-mute)}
 
-/* leave button: quiet, tinted when its row is hovered, solid when it is hovered */
-.att .act{--att-c:var(--att-green);display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-width:100px;height:34px;padding:0 12px;border-radius:10px;background:var(--att-btn);color:var(--att-c);font-weight:600;font-size:14px;transition:background .15s,color .15s,transform .1s}
-.att .act.edit{--att-c:var(--att-amber)}
-.att .act svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.att tr:hover .act{background:color-mix(in srgb,var(--att-c) 15%,var(--att-panel))}
-.att tr .act:hover,.att tr .act:focus-visible{background:var(--att-c);color:var(--att-on)}
-.att .act:active{transform:scale(.96)}
 .att td.none{text-align:center}
 
-/* narrow containers: scroll sideways, keep the leave button pinned */
+/* narrow containers: scroll sideways, keep the last column pinned */
 @container (max-width:1010px){
   .att-panel{overflow-x:auto;padding-inline:0}
   .att th{position:relative}
@@ -90,9 +76,27 @@
   .att tbody tr:hover td:last-child,.att tbody tr:hover td:first-child,.att tbody tr:focus-within td:last-child,.att tbody tr:focus-within td:first-child{border-inline-color:var(--att-panel)}
 }
 @container (max-width:560px){
-  .att .act{min-width:44px;width:44px;height:44px;padding:0}
-  .att .act b,.att th:last-child>span b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .att td{height:54px}
 }
-.att .act b,.att th b{font-weight:inherit}
+
+.att th b{font-weight:inherit}
 @media(prefers-reduced-motion:reduce){.att *,.att *::before{transition:none!important}}
+
+
+/* ---------- Attendance action button (Button variant="attendance-action") ----------
+   Unlayered on purpose: it must win over the shared Button's Tailwind utilities
+   (rem height, svg size, ring, .98 press scale) without touching other variants. */
+.att-action{--aa-c:var(--att-text);position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-width:100px;height:34px;padding:0 12px;border-radius:10px;border:0;background:var(--att-btn);color:var(--aa-c);font-family:inherit;font-size:14px;font-weight:600;line-height:1.5;box-shadow:none;outline:none;transition:background-color .15s,color .15s,scale .1s;scale:none}
+.att-action-success{--aa-c:var(--att-green)}
+.att-action-warning{--aa-c:var(--att-amber)}
+.att-action svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;padding:0}
+.att tbody tr:hover .att-action{background:color-mix(in srgb,var(--aa-c) 15%,var(--att-panel));color:var(--aa-c)}
+.att-action:is(:hover,:focus-visible),
+.att tbody tr .att-action.att-action:is(:hover,:focus-visible){background:var(--aa-c);color:var(--att-on)}
+.att-action:focus-visible{outline:2px solid var(--att-focus);outline-offset:2px}
+.att-action:active{scale:.96}
+@media(prefers-reduced-motion:reduce){.att-action{transition:none!important}.att-action:active{scale:none}}
+@container (max-width:560px){
+  .att .att-action{width:44px;min-width:44px;height:44px;padding:0}
+  .att .att-action>span{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+}

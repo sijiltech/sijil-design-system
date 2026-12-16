@@ -13,6 +13,21 @@ describe("Button component", () => {
     expect(btn).toHaveAttribute("data-slot", "button");
   });
 
+  it("renders attendance-action variants as native buttons with type classes", () => {
+    render(
+      <>
+        <Button variant="attendance-action" type="success">Request</Button>
+        <Button variant="attendance-action" type="warning" aria-label="Edit 16/11/2026"><span>Edit</span></Button>
+      </>,
+    );
+    const request = screen.getByRole("button", { name: "Request" });
+    const edit = screen.getByRole("button", { name: "Edit 16/11/2026" });
+    expect(request).toHaveAttribute("type", "button");
+    expect(edit).toHaveAttribute("type", "button");
+    expect(request).toHaveClass("att-action", "att-action-success");
+    expect(edit).toHaveClass("att-action", "att-action-warning");
+  });
+
   it("handles click events", () => {
     const handleClick = vi.fn();
     render(<Button onClick={handleClick}>Submit</Button>);

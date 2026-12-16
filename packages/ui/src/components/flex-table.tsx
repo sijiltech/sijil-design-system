@@ -110,9 +110,7 @@ export function FlexTable<TData, TValue>({ columns, data, hiddenColumns, onIniti
                       aria-sort={sorted === "asc" ? "ascending" : sorted === "desc" ? "descending" : undefined}
                     >
                       <button type="button" onClick={() => sortBy(column)}>
-                        <FlexTableHeaderContext.Provider value={true}>{label}</FlexTableHeaderContext.Provider>
-                        <svg className="arrows" viewBox="0 0 9 14" aria-hidden="true"><path className="up" d="M4.5 0.8 8.3 5.6H.7z" /><path className="down" d="M4.5 13.2.7 8.4h7.6z" /></svg>
-                      </button>
+                        <FlexTableHeaderContext.Provider value={true}>{label}</FlexTableHeaderContext.Provider>                      </button>
                     </th>
                   )
                 })}

@@ -14,7 +14,7 @@ const meta: Meta<typeof Button> = {
   argTypes: {
     variant: {
       control: "select",
-      options: ["default", "toolbar", "destructive", "outline", "tint", "inverse", "bordered", "secondary", "ghost", "link"],
+      options: ["default", "toolbar", "destructive", "outline", "tint", "inverse", "bordered", "attendance-action", "secondary", "ghost", "link"],
     },
     size: {
       control: "select",
@@ -71,6 +71,52 @@ export const BorderedActions: Story = {
       <Button {...args} variant="bordered" size="xs" type="success" fullWidth>Request</Button>
       <Button {...args} variant="bordered" size="xs" type="warning" fullWidth>Edit</Button>
       <Button {...args} variant="bordered" size="xs" fullWidth disabled>Unavailable</Button>
+    </div>
+  ),
+};
+
+const PlusIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+);
+const PencilIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+);
+
+function AttendanceTable({ width, compact, args }: { width: number; compact?: boolean; args: React.ComponentProps<typeof Button> }) {
+  const date = "16/11/2026";
+  return (
+    <div className="att" style={{ width }}>
+      <div className="att-panel">
+        <table>
+          <tbody>
+            {["Request", "Edit"].map((action) => (
+              <tr key={action}>
+                <td>{date}</td>
+                <td>
+                  <Button
+                    {...args}
+                    variant="attendance-action"
+                    type={action === "Request" ? "success" : "warning"}
+                    aria-label={compact ? `${action} ${date}` : undefined}
+                  >
+                    {action === "Request" ? <PlusIcon /> : <PencilIcon />}
+                    <span>{action}</span>
+                  </Button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+export const AttendanceActions: Story = {
+  render: (args) => (
+    <div className="grid gap-6">
+      <AttendanceTable width={700} args={args} />
+      <AttendanceTable width={520} compact args={args} />
     </div>
   ),
 };

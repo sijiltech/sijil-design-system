@@ -1,5 +1,12 @@
 # @sijil/ui
 
+## 0.2.10
+
+### Patch Changes
+
+- Add a `attendance-action` Button variant for the Request and Edit actions in the attendance table. Colors follow `type="success"` and `type="warning"`. It tints with its table row, turns solid on hover and keyboard focus, and collapses to a 44px icon button inside a narrow `.att` container while keeping its accessible name.
+- `FlexTable` sort arrows now come from `SortableFlexTableHead` instead of the table itself.
+
 ## 0.2.9
 
 ### Patch Changes
