@@ -19,11 +19,22 @@ function Table({ className, containerClassName, ...props }: React.ComponentProps
   )
 }
 
+/**
+ * Table header block. The background lives on the `th` cells (not the `thead`)
+ * so the outer corners can be rounded with logical radii (RTL-safe). Header rows
+ * never get the row hover tint; only sortable cells add their own hover.
+ *
+ * @param props - Native `thead` props.
+ * @returns The rendered `thead`.
+ */
 function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   return (
     <thead
       data-slot="table-header"
-      className={cn("bg-foreground/10", className)}
+      className={cn(
+        "[&_th]:bg-foreground/10 [&_tr]:hover:bg-none [&_tr:first-child_th:first-child]:rounded-s-xl [&_tr:first-child_th:last-child]:rounded-e-xl",
+        className
+      )}
       {...props}
     />
   )

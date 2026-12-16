@@ -1,5 +1,11 @@
 # @sijil/ui
 
+## 0.2.8
+
+### Patch Changes
+
+- Table headers: background now sits on the header cells with rounded outer corners (logical, RTL-safe), the header row no longer shows the row hover tint, and only sortable cells have their own hover. `FlexTable variant="plain"` keeps a transparent, unrounded header.
+
 ## 0.2.7
 
 ### Patch Changes

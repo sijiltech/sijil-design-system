@@ -57,12 +57,12 @@ export function FlexTable<TData, TValue>({ columns, data, hiddenColumns, onIniti
   return (
 
     <Table className="font-semibold text-muted-foreground" containerClassName={variant === "plain" ? "rounded-none" : undefined}>
-      <TableHeader className={variant === "plain" ? "bg-transparent" : undefined}>
+      <TableHeader className={variant === "plain" ? "[&_th]:bg-transparent [&_tr:first-child_th:first-child]:rounded-s-none [&_tr:first-child_th:last-child]:rounded-e-none" : undefined}>
         {
           table.getHeaderGroups().map(headerGroup => (
             <TableRow key={headerGroup.id}>
               {headerGroup.headers.map(header => (
-                <TableHead key={header.id} className={`text-center ${header.column.getCanSort() ? "cursor-pointer hover:bg-muted/50" : ""}`}>
+                <TableHead key={header.id} className={`text-center ${header.column.getCanSort() ? "cursor-pointer hover:bg-foreground/15" : ""}`}>
                   {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
                 </TableHead>
               ))}

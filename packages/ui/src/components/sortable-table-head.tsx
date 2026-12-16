@@ -86,7 +86,7 @@ export function SortableTableHead({
   return (
     <TableHead
       className={cn(
-        "cursor-pointer select-none transition-colors hover:bg-muted/50",
+        "cursor-pointer select-none transition-colors hover:bg-foreground/15",
         align === "center" && "text-center",
         align === "end" && "text-end",
         align === "start" && "text-start",
