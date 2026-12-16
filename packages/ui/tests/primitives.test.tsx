@@ -31,11 +31,12 @@ describe("Style Library Primitives Suite", () => {
     it("keeps the current field classes and only raises xl to h-12", () => {
       const { rerender } = render(<Input aria-label="Employee name" />);
       const field = screen.getByRole("textbox", { name: "Employee name" });
-      expect(field).toHaveClass("h-9", "rounded-xl", "bg-input", "hover:surface-tint");
-      expect(field).not.toHaveClass("h-12");
+      expect(field).toHaveClass("h-9", "rounded-xl", "bg-input");
+      expect(field).not.toHaveClass("h-12", "hover:surface-tint");
 
       rerender(<Input aria-label="Employee name" size="xl" />);
-      expect(field).toHaveClass("h-12", "rounded-xl", "bg-input", "hover:surface-tint");
+      expect(field).toHaveClass("h-12", "rounded-xl", "bg-input");
+      expect(field).not.toHaveClass("hover:surface-tint");
       expect(field).not.toHaveClass("h-9");
     });
   });

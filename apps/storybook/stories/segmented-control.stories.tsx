@@ -29,3 +29,25 @@ export const ViewMode: StoryObj = {
     );
   },
 };
+
+export const Duration: StoryObj = {
+  render: () => {
+    const [mode, setMode] = React.useState<"full" | "morning" | "afternoon">("full");
+
+    return (
+      <div className="w-80">
+        <SegmentedControl
+          variant="track"
+          ariaLabel="Duration"
+          value={mode}
+          onChange={setMode}
+          options={[
+            { value: "full", label: "Full Day" },
+            { value: "morning", label: "Morning" },
+            { value: "afternoon", label: "Afternoon" },
+          ]}
+        />
+      </div>
+    );
+  },
+};

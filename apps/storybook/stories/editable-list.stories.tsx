@@ -40,7 +40,7 @@ export const EmployeeRoles: Story = {
     const options: MultiSelectOption[] = roles.map((role) => ({ id: role.id, label: role[language] }));
 
     return (
-      <div className="max-w-xl overflow-x-auto rounded-xl border bg-card">
+      <div className="max-w-xl overflow-x-auto rounded-xl bg-card">
         <Table className="min-w-80">
           <TableHeader>
             <TableRow>

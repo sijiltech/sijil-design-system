@@ -109,7 +109,7 @@ export const CustomCalendarPicker: Story = {
           <label className="flex items-center gap-2 text-sm">
             {rtl ? "الفترة" : "Period"}
             <select
-              className="rounded-md border bg-card p-2"
+              className="rounded-md bg-card p-2"
               value={view}
               onChange={(event) => setView(event.target.value as typeof view)}
             >

@@ -227,7 +227,7 @@ export function NavMain({ items, className, renderLink }: NavMainProps) {
                   side={direction === "rtl" ? "left" : "right"}
                   align="start"
                   sideOffset={12}
-                  className="w-44 rounded-xl bg-popover/95 backdrop-blur-md text-popover-foreground shadow-xl border border-border/40 p-2 space-y-1"
+                  className="w-44 rounded-xl bg-popover/95 backdrop-blur-md text-popover-foreground shadow-xl p-2 space-y-1"
                   onMouseEnter={clearCloseTimeout}
                   onMouseLeave={handleMouseLeave}
                 >
@@ -241,8 +241,8 @@ export function NavMain({ items, className, renderLink }: NavMainProps) {
                       className={cn(
                         "group/item flex items-center py-2 px-3 text-sm cursor-pointer rounded-lg transition-all duration-200",
                         subItem.isActive
-                          ? "relative bg-hover-bg text-hover-text focus:bg-hover-bg focus:text-foreground focus:[background-image:none]! font-medium before:absolute ltr:before:left-0 rtl:before:right-0 before:top-1/2 before:-translate-y-1/2 before:w-[3px] before:h-5 before:rounded-r-sm rtl:before:rounded-l-sm before:bg-hover-text"
-                          : "text-muted-foreground hover:bg-hover-bg hover:text-foreground focus:bg-hover-bg focus:text-foreground focus:[background-image:none]!",
+                          ? "relative bg-hover-bg text-hover-text focus:bg-hover-bg focus:text-hover-text font-medium before:absolute ltr:before:left-0 rtl:before:right-0 before:top-1/2 before:-translate-y-1/2 before:w-[3px] before:h-5 before:rounded-r-sm rtl:before:rounded-l-sm before:bg-hover-text"
+                          : "text-muted-foreground hover:bg-hover-bg hover:text-foreground focus:bg-hover-bg focus:text-hover-text",
                       )}
                       onClick={() => handleSubItemClick(subItem.title)}
                       onAnimationEnd={handleSubItemAnimationEnd}

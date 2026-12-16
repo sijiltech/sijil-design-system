@@ -110,7 +110,7 @@ export function NavUser({
             >
               <Avatar className="h-8 w-8 rounded-lg cursor-pointer shadow-xl">
                 {user.avatar && <AvatarImage className="bg-white" src={user.avatar} alt={user.name} />}
-                <AvatarFallback className="rounded-lg bg-card border-2 border-primary text-primary text-sm font-bold dark:bg-white dark:text-black">
+                <AvatarFallback className="rounded-lg bg-card text-primary text-sm font-bold dark:bg-white dark:text-black">
                   {initials}
                 </AvatarFallback>
               </Avatar>
@@ -122,7 +122,7 @@ export function NavUser({
             </SidebarMenuButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent
-            className="w-44 rounded-xl bg-popover/95 backdrop-blur-md text-popover-foreground shadow-xl border border-border/40 p-2 space-y-1"
+            className="w-44 rounded-xl bg-popover/95 backdrop-blur-md text-popover-foreground shadow-xl p-2 space-y-1"
             side={isMobile ? "bottom" : direction === "rtl" ? "left" : "right"}
             align="start"
             sideOffset={12}

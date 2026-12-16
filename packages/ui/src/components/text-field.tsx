@@ -80,8 +80,7 @@ export function TextField({
           aria-invalid={invalid || undefined}
           aria-describedby={describedBy}
           className={cn(
-            "placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground h-9 w-full min-w-0 rounded-xl border border-transparent bg-input px-3 text-base transition-colors outline-none",
-            "hover:surface-tint",
+            "placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground h-9 w-full min-w-0 rounded-xl border border-transparent bg-input px-3 text-base outline-none",
             "focus-visible:ring-ring/50 focus-visible:ring-[4px] focus-visible:shadow-sm",
             "disabled:cursor-not-allowed",
             "md:text-sm",

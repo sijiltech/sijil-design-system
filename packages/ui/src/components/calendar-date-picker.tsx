@@ -66,7 +66,7 @@ export function CalendarDatePicker({
   };
 
   return (
-    <div data-slot="calendar-date-picker" data-view={view} className={cn("w-72 max-w-full rounded-xl border bg-popover p-3 text-popover-foreground", className)} {...props}>
+    <div data-slot="calendar-date-picker" data-view={view} className={cn("w-72 max-w-full rounded-xl bg-popover p-3 text-popover-foreground", className)} {...props}>
       <div className="mb-3 flex items-center justify-between gap-2">
         <div className="flex gap-1">
           <Button type="button" variant="outline" size="icon-sm" aria-label={labels?.previous ?? "Previous period"} onClick={() => changePeriod(-1)}>

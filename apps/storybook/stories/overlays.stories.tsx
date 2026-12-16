@@ -38,6 +38,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
+  SelectionPopover,
   Tooltip,
   TooltipContent,
   TooltipTrigger,
@@ -163,6 +164,39 @@ export const MenuWithOptions: Story = {
         <p className="text-sm text-muted-foreground" role="status">
           {density === "compact" ? "Compact" : "Comfortable"} rows · Archived {showArchived ? "shown" : "hidden"}. {action}
         </p>
+      </div>
+    );
+  },
+};
+
+export const EmployeeSelection: Story = {
+  render: function EmployeeSelection() {
+    const [open, setOpen] = React.useState(true);
+    const [search, setSearch] = React.useState("");
+    const [selectedIds, setSelectedIds] = React.useState(["1", "2"]);
+    const options = [
+      { id: "1", label: "Abdallah AbdelWahab", description: "Sijilacc" },
+      { id: "2", label: "abdallah alsaadany", description: "Sijilacc" },
+      { id: "3", label: "Abdelrahman Masoud", description: "Sijilacc" },
+    ];
+    return (
+      <div className="p-8">
+        <SelectionPopover
+          title="Employees"
+          options={options.filter((option) => option.label.toLowerCase().includes(search.toLowerCase()))}
+          selectedIds={selectedIds}
+          search={search}
+          onSearchChange={setSearch}
+          searchPlaceholder="Search employees..."
+          emptyMessage="No employees"
+          clearSearchLabel="Clear search"
+          summary="59"
+          open={open}
+          onOpenChange={setOpen}
+          onSelect={(id) => setSelectedIds((ids) => ids.includes(id) ? ids : [...ids, id])}
+          onToggle={(id) => setSelectedIds((ids) => ids.includes(id) ? ids.filter((item) => item !== id) : [...ids, id])}
+          bulkAction={{ label: "Deselect All", onClick: () => setSelectedIds([]) }}
+        />
       </div>
     );
   },

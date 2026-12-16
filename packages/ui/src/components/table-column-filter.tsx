@@ -7,7 +7,6 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "./dropdown-menu.js";
 import { cn } from "../lib/cn.js";
@@ -84,17 +83,14 @@ export function TableColumnFilter({
       <DropdownMenuContent
         side={side}
         align={align}
-        className="w-56 max-h-80 overflow-y-auto p-1.5 shadow-lg"
+        className="w-56 max-h-80 overflow-y-auto p-0 shadow-lg"
       >
         {title && (
-          <>
-            <DropdownMenuLabel className="text-xs font-semibold px-2 py-1.5 text-muted-foreground">
-              {title}
-            </DropdownMenuLabel>
-            <DropdownMenuSeparator />
-          </>
+          <DropdownMenuLabel className="bg-foreground/5 px-3.5 py-2 text-xs font-semibold text-muted-foreground">
+            {title}
+          </DropdownMenuLabel>
         )}
-        <div className="space-y-0.5">
+        <div className="space-y-0.5 p-1.5">
           {filterableColumns.map((col) => {
             const isVisible =
               "isVisible" in col

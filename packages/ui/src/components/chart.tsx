@@ -125,7 +125,7 @@ function ChartTooltipSurface({
       {...props}
     >
       {heading != null && (
-        <div className="mb-2 border-b border-separator pb-1 font-bold">{heading}</div>
+        <div className="mb-2 font-bold">{heading}</div>
       )}
       {children}
     </div>

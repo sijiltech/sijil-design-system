@@ -46,6 +46,28 @@ describe("SegmentedControl component", () => {
     expect(handleChange).toHaveBeenCalledWith("list");
   });
 
+  it("uses the duration track for the track variant", () => {
+    render(
+      <SegmentedControl
+        variant="track"
+        options={[
+          { value: "full", label: "Full Day" },
+          { value: "morning", label: "Morning" },
+          { value: "afternoon", label: "Afternoon" },
+        ]}
+        value="full"
+        onChange={vi.fn()}
+        ariaLabel="Duration"
+      />
+    );
+
+    const group = screen.getByRole("radiogroup", { name: "Duration" });
+    expect(group).toHaveAttribute("data-variant", "track");
+    expect(group.className).toContain("bg-secondary");
+    expect(screen.getByRole("radio", { name: "Full Day" }).className).toContain("bg-card");
+    expect(screen.getByRole("radio", { name: "Morning" }).className).toContain("bg-transparent");
+  });
+
   it("passes accessibility audit", async () => {
     const { container } = render(
       <SegmentedControl

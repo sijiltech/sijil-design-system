@@ -58,7 +58,7 @@ export const Application: Story = {
 
     return (
       <div className="relative rounded-2xl [transform:translateZ(0)]">
-        <SidebarProvider defaultOpen={false} className="min-h-96 overflow-hidden rounded-2xl border">
+        <SidebarProvider defaultOpen={false} className="min-h-96 overflow-hidden rounded-2xl">
           <Sidebar collapsible="icon" className="h-full">
             <SidebarHeader>
               <SidebarBrand brand={{ name: title, logoSrc: new URL("./assets/sijil-logo.svg", import.meta.url).href }} />

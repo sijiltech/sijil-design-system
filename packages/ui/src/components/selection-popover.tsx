@@ -67,7 +67,7 @@ export function SelectionPopover({
             )}
           </div>
           {bulkAction && (
-            <div className="flex items-center justify-between gap-2 border-b border-separator px-2 text-xs text-muted-foreground">
+            <div className="-mx-2 flex items-center justify-between gap-2 bg-foreground/5 px-4 text-xs text-muted-foreground">
               <span>{title}</span>
               <Button type="button" variant="ghost" size="sm" onClick={bulkAction.onClick}>
                 {bulkAction.label}
@@ -80,21 +80,22 @@ export function SelectionPopover({
               return (
                 <li key={id} className="flex items-center gap-2 rounded-lg px-2 hover:bg-muted">
                   {onToggle && (
-                    <Checkbox aria-label={label} checked={selected} disabled={selected && selectedIds.length <= minSelected} onCheckedChange={() => onToggle(id)} />
+                    <Checkbox aria-label={label} checked={selected} disabled={selected && selectedIds.length <= minSelected} onCheckedChange={() => onToggle(id)} className="hover:[background-image:none]!" />
                   )}
-                  <Button
+                  <button
                     type="button"
-                    variant="ghost"
                     aria-pressed={onToggle ? undefined : selected}
                     onClick={() => onSelect(id)}
-                    className="h-auto min-w-0 flex-1 justify-start px-0 py-1.5 text-start shadow-none hover:bg-transparent"
+                    className="flex h-auto min-w-0 flex-1 cursor-pointer items-center justify-start gap-2 rounded-lg bg-transparent px-0 py-1.5 text-start text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    <span className="grid min-w-0">
-                      <span className="truncate">{label}</span>
+                    <span className="grid min-w-0 flex-1">
+                      <span className="flex min-w-0 items-center gap-2">
+                        <span className="min-w-0 truncate">{label}</span>
+                        {!onToggle && selected && <Check aria-hidden="true" className="size-4 shrink-0" />}
+                      </span>
                       {description && <span className="truncate text-xs text-muted-foreground">{description}</span>}
                     </span>
-                    {!onToggle && selected && <Check aria-hidden="true" className="ms-auto" />}
-                  </Button>
+                  </button>
                 </li>
               );
             })}

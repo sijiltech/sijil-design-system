@@ -1,5 +1,13 @@
 # @sijil/ui
 
+## 0.2.7
+
+### Patch Changes
+
+- Restyle date fields as muted triggers with a day / month / year value, and add a track SegmentedControl variant for full-width duration bars.
+- Use the hover background on menus, selects, and command items, and drop the tint hover from inputs, text fields, and textareas.
+- Drop decorative borders from the calendar picker, sidebar, navigation menus, and chart tooltip heading. Tighten the selection popover and the column filter header.
+
 ## 0.2.6
 
 ### Patch Changes

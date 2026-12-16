@@ -59,7 +59,7 @@ export function TeamSwitcher({
           {hasLogo ? (
             <div
               data-slot="sidebar-brand-mark"
-              className="relative flex size-8 shrink-0 items-center justify-center border-2 border-primary rounded-lg shadow-sm overflow-hidden text-sidebar-primary-foreground dark:bg-white dark:text-black transition-all duration-300 ease-in-out group-hover/logo-toggle:border-transparent group-hover/logo-toggle:shadow-none group-hover/logo-toggle:bg-transparent dark:group-hover/logo-toggle:bg-transparent"
+              className="relative flex size-8 shrink-0 items-center justify-center rounded-lg shadow-sm overflow-hidden text-sidebar-primary-foreground dark:bg-white dark:text-black transition-all duration-300 ease-in-out group-hover/logo-toggle:shadow-none group-hover/logo-toggle:bg-transparent dark:group-hover/logo-toggle:bg-transparent"
             >
               {logoSrc ? (
                 <img
@@ -92,7 +92,7 @@ export function TeamSwitcher({
           ) : (
             <div
               data-slot="sidebar-brand-mark"
-              className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-sidebar-border bg-sidebar shadow-xs text-sidebar-foreground"
+              className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-sidebar shadow-xs text-sidebar-foreground"
             >
               <PanelLeftIcon
                 aria-hidden="true"

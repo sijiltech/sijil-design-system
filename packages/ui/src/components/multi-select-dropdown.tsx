@@ -95,7 +95,7 @@ export function MultiSelectDropdown({
       data-slot="multi-select-field"
       className={cn(
         "group rounded-xl text-sm has-focus-visible:ring-2 has-focus-visible:ring-ring",
-        inline ? "min-h-7" : "bg-card px-3 py-1.5 transition-colors hover:surface-tint",
+        inline ? "min-h-7" : "bg-card px-3 py-1.5",
       )}
       onClick={() => inputRef.current?.focus()}
     >
@@ -169,7 +169,7 @@ export function MultiSelectDropdown({
             keywords={[option.label]}
             onMouseDown={(event) => event.preventDefault()}
             onSelect={() => handleSelect(option)}
-            className="cursor-pointer rounded-lg px-2 py-1.5 text-sm data-[selected=true]:bg-transparent data-[selected=true]:surface-tint data-[selected=true]:text-hover-text"
+            className="cursor-pointer"
           >
             {option.label}
           </CommandItem>
