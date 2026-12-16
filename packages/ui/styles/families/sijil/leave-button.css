@@ -1,0 +1,28 @@
+/* Button variant="attendance-action" (Request / Edit).
+   Unlayered on purpose: it must win over the shared Button's Tailwind utilities
+   (rem height, svg size, ring, disabled opacity, .98 press scale). Uses the
+   --att-* tokens from attendance-table.css. */
+.leave-btn{--leave-action-color:var(--att-green);box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-width:100px;height:34px;margin:0;padding:0 12px;border:0;border-radius:10px;background:var(--att-btn);color:var(--leave-action-color);font-family:inherit;font-size:14px;font-weight:600;line-height:1.5;white-space:nowrap;cursor:pointer;box-shadow:none;outline:none;scale:none;transition:background-color .15s,color .15s,transform .1s}
+.leave-btn-request{--leave-action-color:var(--att-green)}
+.leave-btn-edit{--leave-action-color:var(--att-amber)}
+.leave-btn svg{width:14px;height:14px;padding:0;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* row hover tint */
+tr:hover .leave-cell .leave-btn:not(:disabled){background:color-mix(in srgb,var(--leave-action-color) 15%,var(--att-panel));color:var(--leave-action-color)}
+
+/* direct hover and keyboard focus beat the row tint */
+.leave-btn:not(:disabled):is(:hover,:focus-visible),
+tr:hover .leave-cell .leave-btn:not(:disabled):is(:hover,:focus-visible){background:var(--leave-action-color);color:var(--att-on)}
+.leave-btn:focus-visible{outline:2px solid var(--att-focus);outline-offset:2px}
+
+.leave-btn:not(:disabled):active{transform:scale(.96)}
+
+/* disabled keeps the resting look; re-enable pointer events so the cursor shows */
+.leave-btn:disabled{opacity:.45;cursor:not-allowed;pointer-events:auto;transform:none}
+
+@media (prefers-reduced-motion:reduce){.leave-btn{transition:none}}
+
+@media (max-width:600px){
+  .leave-btn{width:44px;min-width:44px;height:44px;padding:0}
+  .leave-btn .leave-btn-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}

@@ -1,5 +1,11 @@
 # @sijil/ui
 
+## 0.2.11
+
+### Patch Changes
+
+- Rework the `attendance-action` Button variant to use the `leave-btn`, `leave-btn-request` and `leave-btn-edit` classes (styles in `leave-button.css`). It tints with its `.leave-cell` row, turns solid on hover and keyboard focus, keeps a dimmed disabled look, and collapses to a 44px icon button at 600px viewport width or less while keeping its accessible name.
+
 ## 0.2.10
 
 ### Patch Changes

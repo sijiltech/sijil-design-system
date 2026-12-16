@@ -24,8 +24,8 @@ describe("Button component", () => {
     const edit = screen.getByRole("button", { name: "Edit 16/11/2026" });
     expect(request).toHaveAttribute("type", "button");
     expect(edit).toHaveAttribute("type", "button");
-    expect(request).toHaveClass("att-action", "att-action-success");
-    expect(edit).toHaveClass("att-action", "att-action-warning");
+    expect(request).toHaveClass("leave-btn", "leave-btn-request");
+    expect(edit).toHaveClass("leave-btn", "leave-btn-edit");
   });
 
   it("handles click events", () => {
