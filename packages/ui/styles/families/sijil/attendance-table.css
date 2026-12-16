@@ -1,0 +1,98 @@
+/* ---------- Theme colours ---------- */
+:root{color-scheme:light;
+  --att-panel:#fff;--att-head:#e9ecf0;--att-head-hover:#d8dde4;--att-hover:#f3f6fa;--att-line:#edeff2;--att-edge:#e4e7eb;
+  --att-ink:#213d67;--att-text:#4d607e;--att-mute:#62738d;--att-faint:#b3bdca;--att-btn:#f4f6f8;
+  --att-green:#12803b;--att-amber:#946200;--att-red:#d02323;--att-blue:#2c66b4;--att-on:#fff;--att-focus:#2c66b4;--att-shadow:0 1px 2px #213d670f,0 14px 32px -22px #213d6740}
+[data-theme="dark"],.dark{color-scheme:dark;
+  --att-panel:#0c0d10;--att-head:#191919;--att-head-hover:#26272c;--att-hover:#17181e;--att-line:#1d1e23;--att-edge:#202127;
+  --att-ink:#fff;--att-text:#b4b4b4;--att-mute:#8b8b8f;--att-faint:#4d4e55;--att-btn:#17181d;
+  --att-green:#10b981;--att-amber:#e58a1b;--att-red:#fb5471;--att-blue:#7ba3de;--att-on:#04120c;--att-focus:#7ba3de;--att-shadow:none}
+[data-theme="dark-blue"],.dark-blue{color-scheme:dark;
+  --att-panel:#101929;--att-head:#222a39;--att-head-hover:#2d384c;--att-hover:#18233a;--att-line:#1a2437;--att-edge:#1e2a40;
+  --att-ink:#f3f7fc;--att-text:#a9b6ca;--att-mute:#8594ac;--att-faint:#46536b;--att-btn:#18223a;
+  --att-green:#34d399;--att-amber:#facc15;--att-red:#f76a6a;--att-blue:#7fabe8;--att-on:#0b1220;--att-focus:#7fabe8;--att-shadow:0 12px 32px -18px #000}
+
+/* ---------- Base, limited to this table ---------- */
+.att{container-type:inline-size;color:var(--att-text);line-height:1.5}
+.att *,.att *::before{box-sizing:border-box}
+.att button{margin:0;font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.att :focus-visible{outline:2px solid var(--att-focus);outline-offset:2px}
+
+/* ---------- The table ---------- */
+.att-panel{background:var(--att-panel);border:1px solid var(--att-edge);border-radius:18px;box-shadow:var(--att-shadow);padding:0 6px 6px}
+.att table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;font-variant-numeric:tabular-nums}
+
+/* header: an inset rounded strip that stays in view */
+.att th{position:sticky;top:0;z-index:2;padding:0;background:var(--att-panel);border-top:6px solid var(--att-panel);text-align:start;font-weight:600;color:var(--att-ink);white-space:nowrap}
+.att th::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--att-head)}
+.att th:first-child{border-start-start-radius:17px}
+.att th:last-child{border-start-end-radius:17px}
+.att th:first-child::before{border-start-start-radius:12px;border-end-start-radius:12px}
+.att th:last-child::before{border-start-end-radius:12px;border-end-end-radius:12px}
+.att th>button,.att th>span{display:flex;align-items:center;gap:5px;width:100%;height:44px;padding:0 10px;font-weight:600;font-size:14px}
+.att th>button{position:relative;border-radius:10px;transition:background .15s}
+.att th>button:hover{background:var(--att-head-hover)}
+.att th>button:active{background:var(--att-head-hover);box-shadow:inset 0 0 0 1px var(--att-faint)}
+.att th>button:focus-visible{outline-offset:-3px}
+.att .num{text-align:end}
+.att th.num>button{flex-direction:row-reverse}
+.att th:first-child>*,.att td:first-child{padding-inline-start:16px}
+
+/* sort arrows: dim at rest, brighter on hover, one lit when sorted */
+.att .arrows{flex:none;width:9px;height:14px;fill:var(--att-mute);opacity:.5;transition:opacity .15s}
+.att th>button:hover .arrows{opacity:1}
+.att .arrows path{transition:fill .15s,opacity .15s}
+.att th[aria-sort] .arrows{opacity:1}
+.att th[aria-sort=ascending] .up,.att th[aria-sort=descending] .down{fill:var(--att-ink)}
+.att th[aria-sort=ascending] .down,.att th[aria-sort=descending] .up{opacity:.3}
+.att th[aria-sort]>button{background:var(--att-head-hover)}
+
+/* rows */
+.att td{height:50px;padding:0 10px;border-top:1px solid var(--att-line);white-space:nowrap;background:var(--att-panel);transition:background .12s,color .12s}
+.att tbody tr:first-child td{border-color:transparent}
+.att td:first-child{color:var(--att-ink);font-weight:500}
+.att td:last-child{width:1%}
+.att tr:is(:hover,:focus-within) td:first-child{border-start-start-radius:12px;border-end-start-radius:12px}
+.att tr:is(:hover,:focus-within) td:last-child{border-start-end-radius:12px;border-end-end-radius:12px}
+.att .num+:not(.num),.att .num+:not(.num)>button{padding-inline-start:18px}
+.att th.num+th:not(.num){padding-inline-start:0}
+.att td.sorted:not(.nil,.late,.ot,.neg,.pos){color:var(--att-ink);font-weight:500}
+.att tr.off td{color:var(--att-mute);font-weight:400}
+.att .nil{color:var(--att-faint)}
+.att .late,.att .neg{color:var(--att-red)}
+.att .ot,.att .pos{color:var(--att-blue)}
+.att .late,.att .ot,.att .neg,.att .pos{font-weight:600}
+.att tbody tr:hover td,.att tbody tr:focus-within td{background:var(--att-hover);border-color:transparent}
+.att tbody tr:hover+tr td,.att tbody tr:focus-within+tr td{border-color:transparent}
+.att tbody tr:hover td:not(.late,.ot,.neg,.pos,.nil){color:var(--att-ink)}
+
+/* status */
+.att .st{display:inline-flex;align-items:center;gap:8px}
+.att .st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--att-c)}
+.att .Present{--att-c:var(--att-green)}.att .Absent{--att-c:var(--att-red)}.att .Leave{--att-c:var(--att-amber)}
+.att .Holiday::before{background:none;box-shadow:inset 0 0 0 2px var(--att-mute)}
+
+/* leave button: quiet, tinted when its row is hovered, solid when it is hovered */
+.att .act{--att-c:var(--att-green);display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-width:100px;height:34px;padding:0 12px;border-radius:10px;background:var(--att-btn);color:var(--att-c);font-weight:600;font-size:14px;transition:background .15s,color .15s,transform .1s}
+.att .act.edit{--att-c:var(--att-amber)}
+.att .act svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.att tr:hover .act{background:color-mix(in srgb,var(--att-c) 15%,var(--att-panel))}
+.att tr .act:hover,.att tr .act:focus-visible{background:var(--att-c);color:var(--att-on)}
+.att .act:active{transform:scale(.96)}
+.att td.none{text-align:center}
+
+/* narrow containers: scroll sideways, keep the leave button pinned */
+@container (max-width:1010px){
+  .att-panel{overflow-x:auto;padding-inline:0}
+  .att th{position:relative}
+  .att th:last-child,.att td:last-child{position:sticky;inset-inline-end:0;z-index:3;border-inline-end:6px solid var(--att-panel)}
+  .att th:first-child,.att td:first-child{border-inline-start:6px solid var(--att-panel)}
+  .att tbody tr:hover td:last-child,.att tbody tr:hover td:first-child,.att tbody tr:focus-within td:last-child,.att tbody tr:focus-within td:first-child{border-inline-color:var(--att-panel)}
+}
+@container (max-width:560px){
+  .att .act{min-width:44px;width:44px;height:44px;padding:0}
+  .att .act b,.att th:last-child>span b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .att td{height:54px}
+}
+.att .act b,.att th b{font-weight:inherit}
+@media(prefers-reduced-motion:reduce){.att *,.att *::before{transition:none!important}}

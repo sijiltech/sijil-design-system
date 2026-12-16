@@ -4,6 +4,7 @@ import * as React from "react";
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import { cn } from "../lib/cn.js";
 import { TableHead } from "./table.js";
+import { FlexTableHeaderContext } from "./flex-table-context.js";
 
 export type SimpleSortDirection = "asc" | "desc" | null;
 
@@ -132,6 +133,7 @@ export function SortableFlexTableHead({
   /** Show a neutral indicator before the column is sorted. */
   showUnsortedIndicator?: boolean;
 }) {
+  const insideFlexTable = React.useContext(FlexTableHeaderContext);
   const isSorted = column ? column.getIsSorted() : false;
   const iconClassName = showUnsortedIndicator ? "size-3.5 ms-1" : "size-4 ms-2";
 
@@ -148,6 +150,9 @@ export function SortableFlexTableHead({
       }
     }
   };
+
+  // FlexTable renders the sort button and arrows itself; only the label is needed.
+  if (insideFlexTable) return <>{children}</>;
 
   return (
     <div

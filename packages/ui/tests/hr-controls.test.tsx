@@ -82,6 +82,33 @@ describe("Shared HR controls", () => {
     expect(onToggle).toHaveBeenCalledWith("2");
   });
 
+  it("puts the check at the start and can pin the trigger to the end", () => {
+    render(
+      <SelectionPopover
+        title="Employees"
+        options={[{ id: "1", label: "Randall Lewis" }]}
+        selectedIds={["1"]}
+        search=""
+        onSearchChange={vi.fn()}
+        searchPlaceholder="Search employees"
+        clearSearchLabel="Clear search"
+        emptyMessage="No results"
+        open
+        onOpenChange={vi.fn()}
+        onSelect={vi.fn()}
+        align="end"
+      />,
+    );
+
+    const row = screen.getByRole("button", { name: "Randall Lewis" });
+    const label = row.querySelector("span.truncate");
+    const check = row.querySelector("svg");
+    expect(check).toBeTruthy();
+    expect(label).toBeTruthy();
+    expect(check!.compareDocumentPosition(label!)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(screen.getByRole("button", { name: "Employees" }).parentElement).toHaveClass("justify-end");
+  });
+
   it("supports action-based pagination with a native disabled button", () => {
     const onClick = vi.fn();
     const { rerender } = render(<PaginationNext asButton iconOnly disabled onClick={onClick} />);

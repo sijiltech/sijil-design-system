@@ -33,6 +33,8 @@ export interface SelectionPopoverProps {
   clearLabel?: string;
   minSelected?: number;
   bulkAction?: { label: string; onClick: () => void };
+  /** Which side the trigger sits on. Follows the writing direction. */
+  align?: "start" | "end";
   className?: string;
 }
 
@@ -40,10 +42,10 @@ export interface SelectionPopoverProps {
 export function SelectionPopover({
   title, options, selectedIds, search, onSearchChange, searchPlaceholder, emptyMessage,
   clearSearchLabel, icon, summary, open, onOpenChange, onSelect, onToggle, onClear,
-  clearLabel, minSelected = 0, bulkAction, className,
+  clearLabel, minSelected = 0, bulkAction, align = "start", className,
 }: SelectionPopoverProps) {
   return (
-    <div className={cn("inline-flex min-w-0 items-center gap-1.5", className)}>
+    <div className={cn("min-w-0 items-center gap-1.5", align === "end" ? "flex w-full justify-end" : "inline-flex", className)}>
       <Popover open={open} onOpenChange={onOpenChange}>
         <PopoverTrigger asChild>
           <Button type="button" variant="outline" aria-label={title} className="h-10 min-w-0 max-w-64 bg-card px-3">
@@ -51,7 +53,7 @@ export function SelectionPopover({
             {summary != null && <span className="truncate">{summary}</span>}
           </Button>
         </PopoverTrigger>
-        <PopoverContent align="start" className="flex w-64 flex-col gap-2 p-2">
+        <PopoverContent align={align} className="flex w-64 flex-col gap-2 p-2">
           <div className="relative">
             <Input
               aria-label={searchPlaceholder}
@@ -88,11 +90,9 @@ export function SelectionPopover({
                     onClick={() => onSelect(id)}
                     className="flex h-auto min-w-0 flex-1 cursor-pointer items-center justify-start gap-2 rounded-lg bg-transparent px-0 py-1.5 text-start text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    <span className="grid min-w-0 flex-1">
-                      <span className="flex min-w-0 items-center gap-2">
-                        <span className="min-w-0 truncate">{label}</span>
-                        {!onToggle && selected && <Check aria-hidden="true" className="size-4 shrink-0" />}
-                      </span>
+                    {!onToggle && selected && <Check aria-hidden="true" className="size-4 shrink-0" />}
+                    <span className="grid min-w-0 flex-1 text-start">
+                      <span className="truncate">{label}</span>
                       {description && <span className="truncate text-xs text-muted-foreground">{description}</span>}
                     </span>
                   </button>

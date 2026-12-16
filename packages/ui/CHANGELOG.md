@@ -1,5 +1,12 @@
 # @sijil/ui
 
+## 0.2.9
+
+### Patch Changes
+
+- Restyle `FlexTable`: an inset rounded header strip inside a rounded card, a sticky header, rounded row hover, and arrow indicators. Sorting cycles ascending, descending, then the original order, keeps empty values last, and slides rows to their new places. Columns can opt in to end alignment with `meta: { numeric: true }`. `SortableFlexTableHead` renders only its label inside `FlexTable`. `variant` no longer changes the presentation.
+- Add an `align` option to `SelectionPopover` so the trigger can sit on the end side.
+
 ## 0.2.8
 
 ### Patch Changes
