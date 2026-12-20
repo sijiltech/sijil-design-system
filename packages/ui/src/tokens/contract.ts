@@ -48,6 +48,8 @@ export const COLOR_TOKENS = [
   "chart-3",
   "chart-4",
   "chart-5",
+  "tooltip",
+  "tooltip-foreground",
 ] as const;
 
 /** Interactive-state colors (hover treatments shared by many controls). */

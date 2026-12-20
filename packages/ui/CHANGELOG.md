@@ -1,5 +1,11 @@
 # @sijil/ui
 
+## 0.2.12
+
+### Patch Changes
+
+- Give tooltips a dark primary background in light mode and a white background in dark and dark-blue modes. Apps can override the background, arrow, and text colors with `--tooltip` and `--tooltip-foreground`.
+
 ## 0.2.11
 
 ### Patch Changes

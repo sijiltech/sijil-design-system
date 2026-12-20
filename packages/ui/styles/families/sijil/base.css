@@ -182,13 +182,6 @@
   }
 }
 
-/* Tooltip Popover Style Arrow Customization */
-:where(:root[data-ds-family="sijil"]) [data-slot="tooltip-content"].bg-popover svg,
-:where(:root[data-ds-family="sijil"]) [data-slot="tooltip-content"].bg-popover [data-radix-tooltip-arrow] {
-  background-color: var(--popover) !important;
-  fill: var(--popover) !important;
-}
-
 /* ─── Freeze all transitions during theme switching ─── */
 html[data-theme-switching],
 html[data-theme-switching] *,

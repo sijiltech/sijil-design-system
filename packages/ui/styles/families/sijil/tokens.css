@@ -79,3 +79,15 @@
   --chart-4: #283450;
   --chart-5: #1f2b45;
 }
+
+@layer base {
+  :where(:root) {
+    --tooltip: var(--primary);
+    --tooltip-foreground: var(--primary-foreground);
+  }
+
+  :where(.dark, .dark-blue, [data-theme="dark"], [data-theme="dark-blue"]) {
+    --tooltip: #ffffff;
+    --tooltip-foreground: var(--background);
+  }
+}

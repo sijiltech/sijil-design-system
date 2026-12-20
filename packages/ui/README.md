@@ -178,6 +178,7 @@ All components bind strictly to CSS custom properties defined in the semantic co
 | Category | Tokens | Description |
 | :--- | :--- | :--- |
 | **Surfaces & Text** | `--background`, `--foreground`, `--card`, `--card-foreground`, `--popover`, `--popover-foreground` | Base canvas and surface card backgrounds and foregrounds |
+| **Tooltip** | `--tooltip`, `--tooltip-foreground` | Background and text colors. Light mode uses the primary palette. Dark and dark-blue use a white background with dark text. |
 | **Brand Colors** | `--primary`, `--primary-hover`, `--primary-glow`, `--primary-foreground`, `--secondary`, `--secondary-hover`, `--secondary-foreground`, `--accent`, `--accent-foreground` | Main interactive brand palette and secondary button fills |
 | **Feedback** | `--color-success`, `--color-danger`, `--color-warning`, `--color-info` (+ `*-light`, `*-border`, `*-text`) | Semantic status highlights for forms, badges, and alerts |
 | **Interaction** | `--hover-bg`, `--hover-border`, `--hover-text` | Subtle neutral hover treatments across buttons, tabs, and menus |
@@ -261,6 +262,7 @@ Consuming projects customize the design system without modifying library source 
      --radius: 0.5rem;   /* Increase corner radius */
    }
    ```
+   Set `--tooltip` and `--tooltip-foreground` on `:root` to override the tooltip colors across themes, or on `:root.dark` or `:root.dark-blue` for a specific theme. The arrow uses `--tooltip` too.
 2. **`className` Composition:**
    Every component merges custom classes via `tailwind-merge` (`cn`), ensuring caller overrides take precedence.
 3. **Radix Slots (`asChild`):**
