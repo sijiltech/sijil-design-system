@@ -119,7 +119,7 @@ function ChartTooltipSurface({
     <div
       data-slot="chart-tooltip"
       className={cn(
-        "bg-popover text-popover-foreground max-w-[280px] rounded-lg border-0 p-2 text-sm shadow-lg animate-in fade-in-0 duration-200",
+        "bg-tooltip text-tooltip-foreground [&_.text-muted-foreground]:text-current/80 max-w-[280px] rounded-lg border-0 p-2 text-sm shadow-lg animate-in fade-in-0 duration-200",
         className,
       )}
       {...props}
@@ -231,7 +231,7 @@ function ChartTooltipContent({
               <div
                 key={item.dataKey}
                 className={cn(
-                  "[&>svg]:text-muted-foreground flex w-full flex-wrap items-stretch gap-2 [&>svg]:h-2.5 [&>svg]:w-2.5",
+                  "[&>svg]:text-current/80 flex w-full flex-wrap items-stretch gap-2 [&>svg]:h-2.5 [&>svg]:w-2.5",
                   indicator === "dot" && "items-center",
                 )}
               >
@@ -278,7 +278,7 @@ function ChartTooltipContent({
                         </span>
                       </div>
                       {item.value && (
-                        <span className="text-foreground font-medium tabular-nums">
+                        <span className="font-medium tabular-nums">
                           {numberFormatter.format(Number(item.value))}
                         </span>
                       )}

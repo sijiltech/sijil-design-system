@@ -1,5 +1,11 @@
 # @sijil/ui
 
+## 0.2.13
+
+### Patch Changes
+
+- Give chart tooltips the same background and text colors as regular tooltips. Secondary labels and icons use a muted version of the tooltip text color, and applications can still override the surface colors.
+
 ## 0.2.12
 
 ### Patch Changes
