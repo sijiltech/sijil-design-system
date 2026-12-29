@@ -67,20 +67,18 @@ export function TimePicker({ value, onChange, label, labels, min = "00:00", max 
       </PopoverTrigger>
       <PopoverContent aria-label={label} lang={language} dir={dir} align="start" collisionPadding={8}
         className="w-64 max-w-[calc(100vw-1rem)] max-h-(--radix-popover-content-available-height) overflow-y-auto rounded-2xl border border-border p-3 shadow-lg"
-        onOpenAutoFocus={event => {
-          const input = (event.target as HTMLElement).querySelector("input");
-          if (input) { event.preventDefault(); input.focus(); }
-        }}>
+        onOpenAutoFocus={event => { event.preventDefault(); (event.target as HTMLElement).focus(); }}>
         <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-1 text-sm font-semibold">
           {label}
           <bdi dir="ltr" className="whitespace-nowrap text-xs font-medium tabular-nums text-muted-foreground">
             {TimePickerClock.format(min, language, labels)} – {TimePickerClock.format(max, language, labels)}
           </bdi>
         </div>
-        <div dir="ltr" className="flex items-center gap-2">
+        <div dir="ltr" className="relative my-1 flex items-center gap-2">
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2 h-9 -translate-y-1/2 rounded-xl bg-muted" />
           <TimePickerUnit label={labels.hour} locale={language} value={draft.hour} min={1} max={12}
             onChange={hour => setDraft(current => ({ ...current, hour }))} onConfirm={confirm} />
-          <span className="text-2xl font-semibold text-muted-foreground" aria-hidden>:</span>
+          <span className="relative text-xl font-semibold text-muted-foreground" aria-hidden>:</span>
           <TimePickerUnit label={labels.minute} locale={language} value={draft.minute} min={0} max={59}
             onChange={minute => setDraft(current => ({ ...current, minute }))} onConfirm={confirm} />
         </div>

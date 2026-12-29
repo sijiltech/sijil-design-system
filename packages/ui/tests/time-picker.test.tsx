@@ -37,7 +37,8 @@ describe("TimePicker", () => {
     const onChange = vi.fn();
     const view = render(<TimePicker {...props} onChange={onChange} />);
     fireEvent.click(screen.getByLabelText("Start"));
-    fireEvent.click(await screen.findByLabelText("Minute −"));
+    fireEvent.wheel(document.querySelectorAll('[data-slot="time-wheel"]')[1], { deltaY: -100 });
+    expect(screen.getByLabelText("Minute")).toHaveValue("26");
     fireEvent.click(screen.getByText("Cancel"));
     fireEvent.click(screen.getByLabelText("Start"));
     expect(await screen.findByLabelText("Minute")).toHaveValue("27");
@@ -46,6 +47,24 @@ describe("TimePicker", () => {
     expect(screen.getByLabelText("Start")).toBeDisabled();
   });
 
+  it("drags continuously across the minute boundary and taps an adjacent row", () => {
+    const onChange = vi.fn();
+    render(<TimePicker {...props} value="08:59" onChange={onChange} />);
+    fireEvent.click(screen.getByLabelText("Start"));
+    const wheel = document.querySelectorAll<HTMLElement>('[data-slot="time-wheel"]')[1];
+    Object.defineProperty(wheel, "clientHeight", { value: 200 });
+    wheel.setPointerCapture = vi.fn();
+    fireEvent.pointerDown(wheel, { pointerId: 7, button: 0, clientY: 110 });
+    fireEvent.pointerMove(wheel, { pointerId: 7, clientY: 30 });
+    expect(screen.getByLabelText("Minute")).toHaveValue("01");
+    fireEvent.pointerCancel(wheel, { pointerId: 7 });
+    expect(screen.getByLabelText("Minute")).toHaveValue("59");
+    fireEvent.pointerDown(wheel, { pointerId: 8, button: 0, clientY: 140 });
+    fireEvent.pointerUp(wheel, { pointerId: 8, clientY: 140 });
+    expect(screen.getByLabelText("Minute")).toHaveValue("00");
+    fireEvent.click(screen.getByText("Apply"));
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("08:00");
+  });
   it("round trips the full day and handles overnight schedules", () => {
     for (let n = 0; n < 1440; ++n) {
       const clock = String(Math.floor(n / 60)).padStart(2, "0") + ":" + String(n % 60).padStart(2, "0");

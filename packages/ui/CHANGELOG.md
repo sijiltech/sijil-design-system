@@ -1,5 +1,11 @@
 # @sijil/ui
 
+## 0.2.15
+
+### Patch Changes
+
+- Replace time step buttons with cyclic hour and minute wheels. Drag, swipe, scroll or tap an adjacent value, or select the center to type. Fast flicks glide to a stop and respect reduced motion.
+
 ## 0.2.14
 
 ### Patch Changes

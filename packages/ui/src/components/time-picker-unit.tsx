@@ -1,9 +1,10 @@
 "use client";
 
-import { ChevronDown, ChevronUp } from "lucide-react";
-import { Button } from "./button.js";
+import { useMemo } from "react";
 import { Input } from "./input.js";
 import { TimePickerClock } from "../lib/time-picker-clock.js";
+import { cn } from "../lib/cn.js";
+import { useTimeWheel } from "./use-time-wheel.js";
 
 interface UnitProps {
   label: string;
@@ -15,46 +16,49 @@ interface UnitProps {
   onConfirm: () => void;
 }
 
-/** @param props - Bounded clock segment and draft callbacks. @returns One numeric editor with step buttons. */
+/** @param props - Editable clock segment. @returns A five-row wheel with two extra rows for continuous movement. */
 export function TimePickerUnit({ label, value, min, max, locale, onChange, onConfirm }: UnitProps) {
-  const number = Number(value);
-  const valid = value !== "" && number >= min && number <= max;
-  const digits = new Intl.NumberFormat(locale, { minimumIntegerDigits: value.length === 2 ? 2 : 1 });
-  /** @param delta - Direction of the step. @returns Updates only the selected part of the draft. */
-  const step = (delta: number) => {
-    const size = max - min + 1;
-    const next = valid ? min + (number - min + delta + size) % size : min;
-    onChange(String(next).padStart(2, "0"));
-  };
+  const wheel = useTimeWheel({ value, min, max, onChange });
+  const digits = useMemo(() => new Intl.NumberFormat(locale, { minimumIntegerDigits: 2 }), [locale]);
+  const single = useMemo(() => new Intl.NumberFormat(locale), [locale]);
+
   return (
-    <div className="flex min-w-0 flex-1 flex-col items-center gap-1">
-      <Button type="button" variant="ghost" className="h-10 w-full text-muted-foreground" aria-label={label + " +"} onClick={() => step(1)}>
-        <ChevronUp aria-hidden />
-      </Button>
+    <div className="relative min-w-0 flex-1">
       <Input
+        ref={wheel.input}
         type="text" inputMode="numeric" autoComplete="off" role="spinbutton"
         aria-label={label} aria-valuemin={min} aria-valuemax={max}
-        aria-valuenow={valid ? number : undefined} aria-invalid={!valid}
-        className="h-14 rounded-xl border border-input bg-muted px-1 text-center text-2xl font-semibold tabular-nums focus:border-primary md:text-2xl"
-        value={value === "" ? "" : digits.format(number)}
-        onFocus={event => event.currentTarget.select()}
-        onClick={event => event.currentTarget.select()}
+        aria-valuenow={wheel.valid ? wheel.current : undefined} aria-invalid={!wheel.valid}
+        className="peer pointer-events-none absolute top-1/2 z-10 h-9 -translate-y-1/2 rounded-lg bg-transparent p-0 text-center text-xl font-semibold tabular-nums opacity-0 focus:bg-muted focus:opacity-100 aria-invalid:opacity-100 md:text-xl"
+        value={value === "" ? "" : (value.length === 2 ? digits : single).format(Number(value))}
+        onFocus={event => { wheel.stop(); event.currentTarget.select(); }}
         onChange={event => {
           const text = TimePickerClock.digits(event.target.value);
           if (/^\d{0,2}$/.test(text)) onChange(text);
         }}
-        onBlur={() => { if (valid) onChange(value.padStart(2, "0")); }}
+        onBlur={() => { if (wheel.valid) onChange(value.padStart(2, "0")); }}
         onKeyDown={event => {
           if (event.key === "Enter") { event.preventDefault(); onConfirm(); }
           if (event.key === "ArrowUp" || event.key === "ArrowDown") {
             event.preventDefault();
-            step(event.key === "ArrowUp" ? 1 : -1);
+            wheel.step(event.key === "ArrowUp" ? 1 : -1);
           }
         }}
       />
-      <Button type="button" variant="ghost" className="h-10 w-full text-muted-foreground" aria-label={label + " −"} onClick={() => step(-1)}>
-        <ChevronDown aria-hidden />
-      </Button>
+      <div ref={wheel.viewport} data-slot="time-wheel" aria-hidden="true"
+        className="h-45 cursor-grab touch-none overflow-hidden overscroll-contain select-none active:cursor-grabbing"
+        onPointerDown={wheel.begin} onPointerMove={wheel.move} onPointerUp={wheel.finish}
+        onPointerCancel={wheel.finish} onLostPointerCapture={wheel.finish}>
+        {[-3, -2, -1, 0, 1, 2, 3].map(delta => (
+          <div key={delta} className={cn(
+            "pointer-events-none flex h-9 items-center justify-center font-medium tabular-nums",
+            delta === 0 ? "text-xl font-bold text-foreground" : "text-base text-muted-foreground",
+            Math.abs(delta) >= 2 && "opacity-40",
+          )}>
+            {digits.format(wheel.wrap(wheel.current + delta))}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
