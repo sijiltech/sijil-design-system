@@ -35,4 +35,29 @@ export class TimePickerClock {
     const digits = new Intl.NumberFormat(locale, { minimumIntegerDigits: 2 });
     return digits.format(Number(hour)) + ":" + digits.format(Number(minute)) + " " + (pm ? labels.pm : labels.am);
   }
+
+  /** @param min - First minute. @param max - Last minute. @param accepts - Optional minute-of-day filter. @returns Chronological hours with inclusive minute bounds, including overnight shifts. */
+  static hours(min: string, max: string, accepts?: (minuteOfDay: number) => boolean) {
+    const first = Number(min.slice(0, 2));
+    const last = Number(max.slice(0, 2)) + (max < min ? 24 : 0);
+    return Array.from({ length: last - first + 1 }, (_, index) => {
+      const hour = first + index;
+      const low = hour === first ? Number(min.slice(3)) : 0;
+      const high = hour === last ? Number(max.slice(3)) : 59;
+      const minutes = Array.from({ length: high - low + 1 }, (_, i) => low + i)
+        .filter(minute => !accepts || accepts((hour % 24) * 60 + minute));
+      return {
+        hour: hour % 24,
+        display: hour % 12 || 12,
+        pm: hour % 24 >= 12,
+        minutes,
+      };
+    }).filter(slot => slot.minutes.length > 0);
+  }
+
+  /** @param slot - Scheduled hour. @param minute - Preferred minute. @returns A valid HH:mm in that hour. */
+  static select(slot: ReturnType<typeof TimePickerClock.hours>[number], minute: number) {
+    const available = slot.minutes.reduce((best, next) => Math.abs(next - minute) < Math.abs(best - minute) ? next : best);
+    return String(slot.hour).padStart(2, "0") + ":" + String(available).padStart(2, "0");
+  }
 }

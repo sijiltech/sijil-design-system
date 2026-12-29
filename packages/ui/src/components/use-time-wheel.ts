@@ -5,8 +5,9 @@ import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type Poin
 interface WheelOptions {
   min: number;
   max: number;
-  value: string;
-  onChange: (value: string) => void;
+  value: number;
+  cyclic: boolean;
+  onChange: (value: number) => void;
 }
 
 interface Gesture {
@@ -19,28 +20,33 @@ interface Gesture {
   moved: boolean;
 }
 
-/** @param options - Bounds and controlled draft. @returns Pointer, wheel and keyboard controls for a cyclic time segment. */
-export function useTimeWheel({ min, max, value, onChange }: WheelOptions) {
+/** @param options - Bounds and controlled draft. @returns Pointer, wheel and keyboard controls for a bounded or cyclic time segment. */
+export function useTimeWheel({ min, max, value: current, cyclic, onChange }: WheelOptions) {
   const viewport = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const gesture = useRef<Gesture | null>(null);
   const animation = useRef<number | null>(null);
   const [offset, setOffset] = useState(0);
+  const change = useRef(onChange);
+  useLayoutEffect(() => { change.current = onChange; }, [onChange]);
   const size = max - min + 1;
-  const valid = value !== "" && Number(value) >= min && Number(value) <= max;
-  const current = valid ? Number(value) : min;
+  /** @param n - Fractional position. @returns A position within the permitted travel. */
+  const limit = (n: number) => cyclic ? n : Math.max(min, Math.min(max, n));
 
-  /** @param n - Unbounded index. @returns The equivalent value on the circular scale. */
-  const wrap = (n: number) => min + ((n - min) % size + size) % size;
+  /** @param n - Row index. @returns Whether the wheel can display this row. */
+  const visible = (n: number) => cyclic || (n >= min && n <= max);
+
+  /** @param n - Row index. @returns A selectable index. */
+  const wrap = (n: number) => cyclic ? min + ((n - min) % size + size) % size : limit(n);
 
   /** @returns The actual row height, including theme font scaling. */
   const height = () => (viewport.current?.clientHeight || 5) / 5;
 
   /** @param n - Fractional wheel position. @returns Updates the nearest value and residual scroll distance. */
   const position = (n: number) => {
-    const nearest = Math.round(n);
-    onChange(String(wrap(nearest)).padStart(2, "0"));
-    setOffset(n - nearest);
+    const nearest = Math.round(limit(n));
+    change.current(wrap(nearest));
+    setOffset(limit(n) - nearest);
   };
 
   /** @returns Cancels the pending glide on direct interaction. */
@@ -49,7 +55,7 @@ export function useTimeWheel({ min, max, value, onChange }: WheelOptions) {
     animation.current = null;
   };
 
-  useEffect(() => stop, []);
+  useLayoutEffect(() => stop, [min, max, cyclic]);
   useLayoutEffect(() => {
     if (viewport.current) viewport.current.scrollTop = (1 + offset) * height();
   });
@@ -125,15 +131,15 @@ export function useTimeWheel({ min, max, value, onChange }: WheelOptions) {
     if (!drag.moved) {
       const box = event.currentTarget.getBoundingClientRect();
       const delta = Math.floor((event.clientY - box.top) / height()) - 2;
-      if (delta) step(delta);
-      else { input.current?.focus(); input.current?.select(); }
+      if (delta && visible(current + delta)) step(delta);
+      else if (!delta) { input.current?.focus(); input.current?.select(); }
       return;
     }
-    const from = drag.origin + (drag.start - drag.last) / height();
+    const from = limit(drag.origin + (drag.start - drag.last) / height());
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const velocity = event.timeStamp - drag.timestamp < 65 ? drag.velocity : 0;
     const glide = !reduced && Math.abs(velocity) > 0.65 ? Math.max(-8, Math.min(8, velocity * 2)) : 0;
-    const to = Math.round(from + glide);
+    const to = limit(Math.round(from + glide));
     if (reduced || from === to) return position(to);
     const started = performance.now();
     const duration = 110 + Math.abs(glide) * 30;
@@ -146,5 +152,5 @@ export function useTimeWheel({ min, max, value, onChange }: WheelOptions) {
     animation.current = requestAnimationFrame(tick);
   };
 
-  return { viewport, input, current, valid, wrap, step, stop, begin, move, finish };
+  return { viewport, input, current, visible, wrap, step, stop, begin, move, finish };
 }

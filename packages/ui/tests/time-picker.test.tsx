@@ -19,13 +19,13 @@ describe("TimePicker", () => {
     expect(onChange).toHaveBeenCalledExactlyOnceWith("08:28");
   });
 
-  it("accepts Arabic digits and blocks an out-of-range afternoon", async () => {
+  it("accepts Arabic digits and moves to the closest permitted afternoon", async () => {
     const onChange = vi.fn();
     render(<TimePicker {...props} locale="ar-EG" dir="rtl" onChange={onChange} />);
     fireEvent.click(screen.getByLabelText("Start"));
     fireEvent.click(await screen.findByText("PM"));
-    expect(screen.getByRole("alert")).toBeInTheDocument();
-    expect(screen.getByText("Apply")).toBeDisabled();
+    expect(screen.getByLabelText("Hour")).toHaveValue("٠٦");
+    expect(screen.getByLabelText("Minute")).toHaveValue("٠٠");
     fireEvent.change(screen.getByLabelText("Hour"), { target: { value: "٠٢" } });
     const minute = screen.getByLabelText("Minute");
     fireEvent.change(minute, { target: { value: "٣٧" } });
@@ -49,7 +49,7 @@ describe("TimePicker", () => {
 
   it("drags continuously across the minute boundary and taps an adjacent row", () => {
     const onChange = vi.fn();
-    render(<TimePicker {...props} value="08:59" onChange={onChange} />);
+    render(<TimePicker {...props} min="00:00" max="23:59" value="08:59" onChange={onChange} />);
     fireEvent.click(screen.getByLabelText("Start"));
     const wheel = document.querySelectorAll<HTMLElement>('[data-slot="time-wheel"]')[1];
     Object.defineProperty(wheel, "clientHeight", { value: 200 });
@@ -65,6 +65,59 @@ describe("TimePicker", () => {
     fireEvent.click(screen.getByText("Apply"));
     expect(onChange).toHaveBeenCalledExactlyOnceWith("08:00");
   });
+  it("stops a drag at the first and last work minutes and rejects invalid typing", () => {
+    const onChange = vi.fn();
+    render(<TimePicker {...props} min="08:15" max="11:20" onChange={onChange} />);
+    fireEvent.click(screen.getByLabelText("Start"));
+    expect(screen.getByRole("radio", { name: "PM" })).toBeDisabled();
+    const [hour, minute] = screen.getAllByRole("spinbutton");
+    const wheels = document.querySelectorAll<HTMLElement>('[data-slot="time-wheel"]');
+    for (const wheel of wheels) {
+      Object.defineProperty(wheel, "clientHeight", { value: 200 });
+      wheel.setPointerCapture = vi.fn();
+      fireEvent.pointerDown(wheel, { pointerId: 7, button: 0, clientY: 100 });
+      fireEvent.pointerMove(wheel, { pointerId: 7, clientY: 1800 });
+      fireEvent.pointerUp(wheel, { pointerId: 7, clientY: 1800 });
+    }
+    expect(hour).toHaveValue("08");
+    expect(minute).toHaveValue("15");
+    expect(wheels[0].textContent).not.toContain("07");
+    fireEvent.change(minute, { target: { value: "14" } });
+    expect(minute).toHaveValue("15");
+    expect(screen.getByText("Apply")).toBeDisabled();
+    fireEvent.change(minute, { target: { value: "55" } });
+    fireEvent.change(hour, { target: { value: "11" } });
+    fireEvent.keyDown(hour, { key: "ArrowUp" });
+    fireEvent.wheel(wheels[1], { deltaY: 120 });
+    expect(hour).toHaveValue("11");
+    expect(minute).toHaveValue("20");
+    fireEvent.click(screen.getByText("Apply"));
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("11:20");
+  });
+
+  it("crosses midnight within a shift and stops at the single closing minute", () => {
+    render(<TimePicker {...props} min="22:00" max="00:00" value="23:45" onChange={vi.fn()} />);
+    fireEvent.click(screen.getByLabelText("Start"));
+    const [hour, minute] = screen.getAllByRole("spinbutton");
+    fireEvent.keyDown(hour, { key: "ArrowUp" });
+    fireEvent.keyDown(minute, { key: "ArrowUp" });
+    expect(hour).toHaveValue("12");
+    expect(minute).toHaveValue("00");
+    expect(screen.getByRole("radio", { name: "AM" })).toHaveAttribute("aria-checked", "true");
+  });
+
+  it("skips closed minutes and entire hours between shifts", () => {
+    const accepts = (minute: number) => minute <= 9 * 60 + 15 || minute >= 11 * 60 + 30;
+    render(<TimePicker {...props} value="09:15" isMinuteAllowed={accepts} onChange={vi.fn()} />);
+    fireEvent.click(screen.getByLabelText("Start"));
+    const [hour, minute] = screen.getAllByRole("spinbutton");
+    fireEvent.keyDown(minute, { key: "ArrowUp" });
+    expect(minute).toHaveValue("15");
+    fireEvent.keyDown(hour, { key: "ArrowUp" });
+    expect(hour).toHaveValue("11");
+    expect(minute).toHaveValue("30");
+  });
+
   it("round trips the full day and handles overnight schedules", () => {
     for (let n = 0; n < 1440; ++n) {
       const clock = String(Math.floor(n / 60)).padStart(2, "0") + ":" + String(n % 60).padStart(2, "0");

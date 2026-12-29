@@ -1,5 +1,11 @@
 # @sijil/ui
 
+## 0.2.16
+
+### Patch Changes
+
+- Constrain time wheels, keyboard input and day periods to the configured schedule. Use isMinuteAllowed to skip breaks and gaps between shifts.
+
 ## 0.2.15
 
 ### Patch Changes

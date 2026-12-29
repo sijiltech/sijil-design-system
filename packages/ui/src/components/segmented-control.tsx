@@ -9,6 +9,7 @@ export interface SegmentedControlOption<T extends string> {
   value: T;
   label: React.ReactNode;
   icon?: React.ReactNode;
+  disabled?: boolean;
 }
 
 export interface SegmentedControlProps<T extends string> {
@@ -62,12 +63,12 @@ export function SegmentedControl<T extends string>({
           <button
             key={option.value}
             type="button"
-            disabled={disabled}
+            disabled={disabled || option.disabled}
             role="radio"
             aria-checked={active}
             onClick={() => onChange(option.value)}
             className={cn(
-              "flex min-w-0 items-center justify-center gap-1 text-[13px] transition-colors select-none",
+              "flex min-w-0 items-center justify-center gap-1 text-[13px] transition-colors select-none disabled:cursor-not-allowed disabled:opacity-40",
               onTrack
                 ? "cursor-pointer rounded-[8px] border border-transparent px-1 py-[7px] focus:outline-none"
                 : "h-8 px-2 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
