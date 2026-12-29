@@ -1,5 +1,11 @@
 # @sijil/ui
 
+## 0.2.14
+
+### Patch Changes
+
+- Add TimePicker for controlled HH:mm values, localized digits, minute editing, inclusive hours and keyboard navigation.
+
 ## 0.2.13
 
 ### Patch Changes

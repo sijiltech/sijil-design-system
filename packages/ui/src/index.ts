@@ -353,3 +353,4 @@ export {
 } from "./components/action-buttons.js";
 
 export { SelectionPopover, type SelectionPopoverOption, type SelectionPopoverProps } from "./components/selection-popover.js";
+export { TimePicker, type TimePickerProps } from "./components/time-picker.js";
