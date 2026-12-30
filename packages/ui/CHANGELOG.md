@@ -1,5 +1,11 @@
 # @sijil/ui
 
+## 0.2.17
+
+### Patch Changes
+
+- Type local times directly in TimePicker or open the wheels with the clock button. Keep the field border stable and use contrasting colors for the selected day period.
+
 ## 0.2.16
 
 ### Patch Changes

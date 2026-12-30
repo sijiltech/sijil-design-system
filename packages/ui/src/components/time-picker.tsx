@@ -1,12 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { Clock3 } from "lucide-react";
+import { TimePickerField } from "./time-picker-field.js";
 import { cn } from "../lib/cn.js";
 import { TimePickerClock } from "../lib/time-picker-clock.js";
 import { useDesignSystem } from "../provider/use-design-system.js";
 import { Button } from "./button.js";
-import { Popover, PopoverContent, PopoverTrigger } from "./popover.js";
+import { Popover, PopoverContent } from "./popover.js";
 import { SegmentedControl } from "./segmented-control.js";
 import { TimePickerUnit } from "./time-picker-unit.js";
 
@@ -70,8 +70,6 @@ export function TimePicker({ value, onChange, label, labels, isMinuteAllowed, mi
     if (nearest) select(TimePickerClock.select(nearest, minute));
   };
 
-  const text = TimePickerClock.format(value, language, labels);
-
   /** @param next - Requested popover visibility. @returns Resets uncommitted changes on opening. */
   const toggle = (next: boolean) => {
     if (next) { setRejected(false); setDraft(value); }
@@ -87,13 +85,8 @@ export function TimePicker({ value, onChange, label, labels, isMinuteAllowed, mi
 
   return (
     <Popover open={open && !unavailable} onOpenChange={toggle}>
-      <PopoverTrigger asChild>
-        <button type="button" disabled={unavailable} aria-label={label} aria-description={text} lang={language} dir={dir}
-          className={cn("flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-[10px] border border-input bg-muted px-3 py-[9px] text-sm text-foreground transition-colors hover:border-primary focus:border-primary focus:outline-none data-[state=open]:border-primary disabled:cursor-not-allowed disabled:opacity-50", className)}>
-          <bdi dir="ltr" className="truncate tabular-nums">{text}</bdi>
-          <Clock3 className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-        </button>
-      </PopoverTrigger>
+      <TimePickerField value={value} label={label} labels={labels} locale={language} dir={dir}
+        className={className} disabled={unavailable} onChange={onChange} hours={hours} />
       {slot && <PopoverContent aria-label={label} lang={language} dir={dir} align="start" collisionPadding={8}
         className="w-64 max-w-[calc(100vw-1rem)] max-h-(--radix-popover-content-available-height) overflow-y-auto rounded-2xl border border-border p-3 shadow-lg"
         onOpenAutoFocus={event => { event.preventDefault(); (event.target as HTMLElement).focus(); }}>
@@ -115,6 +108,7 @@ export function TimePicker({ value, onChange, label, labels, isMinuteAllowed, mi
             onReject={() => setRejected(true)} onConfirm={confirm} />
         </div>
         <SegmentedControl variant="track" ariaLabel={labels.period}
+          className="[&>button[aria-checked=true]]:bg-primary [&>button[aria-checked=true]]:text-primary-foreground"
           value={slot.pm ? "pm" : "am"}
           options={[
             { value: "am", label: labels.am, disabled: hours.every(hour => hour.pm) },

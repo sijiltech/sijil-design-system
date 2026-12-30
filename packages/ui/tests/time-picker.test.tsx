@@ -118,6 +118,41 @@ describe("TimePicker", () => {
     expect(minute).toHaveValue("30");
   });
 
+  it("commits direct input on Enter or blur and cancels with Escape", () => {
+    const onChange = vi.fn();
+    render(<TimePicker {...props} onChange={onChange} />);
+    const field = screen.getByRole("textbox");
+    fireEvent.change(field, { target: { value: "٢:٣٧ م" } });
+    fireEvent.keyDown(field, { key: "Enter" });
+    fireEvent.blur(field);
+    fireEvent.change(field, { target: { value: "0935" } });
+    fireEvent.blur(field);
+    fireEvent.change(field, { target: { value: "10:25" } });
+    fireEvent.keyDown(field, { key: "Escape" });
+    fireEvent.blur(field);
+    expect(onChange.mock.calls).toEqual([["14:37"], ["09:35"]]);
+    expect(field).toHaveValue("08:27 AM");
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("rejects breaks, malformed times and out-of-range entries without rounding", () => {
+    const onChange = vi.fn();
+    render(<TimePicker {...props} isMinuteAllowed={n => n !== 600} onChange={onChange} />);
+    const field = screen.getByRole("textbox");
+    for (const value of ["10:00", "08:61", "07:59", "6:01 pm", "13:20 AM", ""]) {
+      fireEvent.change(field, { target: { value } });
+      fireEvent.keyDown(field, { key: "Enter" });
+      expect(screen.getByRole("alert")).toHaveTextContent(labels.invalid);
+      fireEvent.blur(field);
+      expect(field).toHaveValue("08:27 AM");
+    }
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.change(field, { target: { value: "12:15 pm" } });
+    fireEvent.blur(field);
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("12:15");
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
   it("round trips the full day and handles overnight schedules", () => {
     for (let n = 0; n < 1440; ++n) {
       const clock = String(Math.floor(n / 60)).padStart(2, "0") + ":" + String(n % 60).padStart(2, "0");

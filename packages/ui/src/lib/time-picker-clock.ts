@@ -5,6 +5,21 @@ export class TimePickerClock {
     return text.replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) & 15));
   }
 
+  /** @param text - Typed local time. @param labels - Localized periods. @returns HH:mm or an empty string for invalid input. */
+  static parse(text: string, labels: { am: string; pm: string }) {
+    const match = /^(\d{1,2}):?(\d{2})\s*(.*)$/.exec(this.digits(text.trim()));
+    if (!match) return "";
+    const [, hour, minute, suffix] = match;
+    if (!suffix) {
+      const value = hour.padStart(2, "0") + ":" + minute;
+      return this.valid(value) ? value : "";
+    }
+    const period = suffix.toLowerCase();
+    const pm = [labels.pm.toLowerCase(), "pm", "م"].includes(period);
+    if (!pm && ![labels.am.toLowerCase(), "am", "ص"].includes(period)) return "";
+    return this.join({ hour, minute, pm });
+  }
+
   /** @param value - Time in HH:mm format. @returns Whether it is a real minute of the day. */
   static valid(value: string) {
     return /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
